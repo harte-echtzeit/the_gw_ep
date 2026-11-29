@@ -40,23 +40,23 @@ let tilt = pF "tilt"
 
 -- HIGH F
 d8 $ s "birds"
-  -- # gain 0.6
-  # gain (range 0.1 0.8 $ cF 0.4 (gm "d8"))
+  # gain 0.3
+  -- # gain (range 0.1 0.8 $ cF 0.4 (gm "d8"))
  
 -- HIGH F => match levels and small compression
 d7 $ slow 2 $ s "gw_bird_edit!2" # n "[0*2, 5*4]"
   # grain 0.1 0.75
   # tilt 0.1
  # note (scale "phrygian" "[1 3, 1 5 7 3]")
-  # octave 3
+  # octave "<3 4>"
 -- # smear 0.1
   # room 0.05
   -- # pan perlin
   -- # lpf 1200
   -- # note "a4"
-  -- # speed "0.5" -- PLAY
-  # gain (range 0.3 0.99 $ cF 0.5 (gm "d7"))
-  -- # gain 0.9
+  # speed "0.5" -- PLAY
+  -- # gain (range 0.3 0.99 $ cF 0.5 (gm "d7"))
+  # gain 0.6
 
 
 -- pad 2 => use mild eq here and make sure levels are high enough
@@ -67,8 +67,8 @@ d6 $ slow 4 $ n "2" # s "gw_stretch"
   # fadeTime 0.2
     -- # speed (slow 8 $ range 1 1.5 $ tri)
   # lpfbus 1 (segment 128 $ fast 2 $ range 200 2000 $ sine)
-  -- # gain 1
-  # gain (range 0.3 1 $ cF 0.4 (gm "d6"))
+  # gain 1.2
+  -- # gain (range 0.3 1 $ cF 0.4 (gm "d6"))
 
 
 -- very basic gw chirp as a bridge
@@ -77,14 +77,14 @@ d2 $ slow 4 $ s "gw_cut:8*3"
   # note "a5 g5 c6 d5"
   # tilt 0.1
   # room 0.1
-  # shape 0.2
+  -- # shape 0.2
   # speed "-0.8 -0.7 -0.6"
-  -- # gain 0.9
-  # gain (range 0.3 0.7 $ cF 0.5 (gm "d2"))
+  # gain 0.7
+  -- # gain (range 0.3 0.7 $ cF 0.5 (gm "d2"))
   -- adds crittyness
-  # enhance (rand * 0.2)
+  -- # enhance (rand * 0.2)
   -- adds some color
-  # triode 0.8
+  -- # triode 0.8
 
 
 -- a simple GW only chirp => Compression needed
@@ -121,16 +121,16 @@ let allPan = pan "[0, 0.25, 0.5, 0.75]"
   # s "gw_cut"
   # grain 0.1 0.7
   -- # note "c6"
-  # octave 6
+  # octave (slow 4 $ "<5 6>")
  |+ pan "0 0.14 0.28 0.42 0.58 0.72 0.86 1"
  # speed (1 + rand/6)
- # triode 0.8
+ -- # triode 0.8
  # lock  1 # delay "x"
- # delaytime 0.2
- # delayfb (slow 16 $ range 0 0.7 $ tri)
+ # delaytime (1/8)
+ # delayfb (slow 3 $ range 0.5 0.7 $ tri)
   -- use to fade-out = destroy
   -- # enhance 0.2
-  # gain 0.9
+  # gain 0.2
   -- # gain (range 0.4 1.1 $ cF 0.5 (gm "d2"))
   
  
@@ -142,18 +142,18 @@ d3 -- $ ghost
   $ randslice 12
   $ s "gw_raw!4"
   # grain 0.3 0.5
-  # lpf 400
+  # lpf (smooth "300 800")
   # vowel "<a u e o i>"
   # fadeTime 0.1
-  # att 0.6
+  # att 0.5
   # hold 1
   # rel 2
   # panbus 1 (segment 256 $ slow 2 $ smooth "-1 1")
-  # room 0.4 # sz 0.6 # dry 0.2
-  # bpf 200
+  # room 0.2 # sz 0.6 # dry 0.2
+  # bpf 300
   # decay 0.5
-  -- # gain 0.85
-  # gain (range 0.3 0.99 $ cF 0.5 (gm "d3"))
+  # gain 0.9
+  -- # gain (range 0.3 0.99 $ cF 0.5 (gm "d3"))
   
 
   -- NEW more slow-mo (nice constant background)
@@ -173,7 +173,7 @@ d11 $ silence
 d9 $ sometimes ((# squiz "<1 3>") . (# fast 3 (vowel "u i o")) . (# lpf 1200)) $ sometimes (superimpose ((jux rev) . (# djf rand)))
   $ n "1 .. 9"
   # s "gw_cut"
-  # pan (fast 8 $ sine)
+  # pan (slow 16 $ tri)
   # room (rand)
   # legato 12
   # speed (irand 10)
@@ -218,9 +218,9 @@ d6 $ sometimes (chop 82)
   -- add richness, can be tuned with DRY
   # room 0.5 # sz 0.6 # dry 0.7
   # panbus 1 (segment 128 $ fast 2 $ smooth "-1 1")
-  # delay "x" # delaytime 0.1 # delayfb 0.3
+  # delay "x" # delaytime 0.2 # delayfb 0.4
   --- adds noisy grind
-  # octer (slow 4 $ range 0 0.3 $ tri)
+  # octer (slow 12 $ range 0 0.3 $ tri)
   -- # gain 0.8
   # gain (range 0.3 0.99 $ cF 0.5 (gm "d6"))
 
@@ -241,21 +241,23 @@ d1 $ jux rev
   -- chop, smash as well as degradeBy should be used in different combinations and with different params to alter perception
   $ chop "2"
   -- $ smash 3 [2,3,4]
-  $ degradeBy 0.0
+  $ degradeBy 0.2
   -- fast and slow can be used here either with or without degrade to perform
   $ slow 2
   $ n (segment 12 $ irand 4)
-  # s "[gw_hats, gw_snare, gw_kick]"
+  -- # s "[gw_hats, gw_snare, gw_kick]"
+  # s "[gw_hats]"
   # grain 0.1 0.5
   # speed "1 1.3 0.8 2"
   # timescale 2
   # fadeTime 0.2
-  -- #  accelerate (slow 4 $ range 0 4 $ cosine)
-  -- # legato 0.07
-  # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
+  -- # accelerate (slow 4 $ range 0 4 $ cosine)
+  # legato 0.07
+  -- # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
   -- # note "<a c a b>"
   # vowel "u a o" --PLAY
-  # bpf 900 # bpq 8
+  # hpf (slow 4 $ range 500 1500 $ tri)
+  -- # bpf 900 # bpq 8
   # gain 0.5
   -- # gain (range 0.2 1.2 $ cF 0.5 (gm "d1"))
 
@@ -350,19 +352,20 @@ d4 -- $ sometimes (ghost)
   -- # gain 0.8
     # gain (range 0.3 0.99 $ cF 0.5 (gm "d4"))
 
-d6 $ sometimes (chop 82)
+d6 -- $ sometimes (chop 82)
   $ slow 4 $ n "[1]" # s "gw_stretch"
   -- # cut 1
   # tilt 0.1
-  # fadeTime 0.2
+  # fadeTime 0.1
   -- add richness, can be tuned with dry
-  # room 0.5 # sz 0.6 # dry 0.2
+  # room 0.5 # sz 0.7 # dry (choose [0.4, 0.2, 0.1])
+  -- # dry 0.2
   # panbus 1 (segment 128 $ fast 2 $ smooth "-1 1")
-  # delay "x" # delaytime 0.1 # delayfb 0.3
+  # delay "x" # delaytime (slow 3 $ smooth "0.1 0.4") # delayfb 0.3
   --- adds noisy grind
-  # octer (slow 4 $ range 0 0.3 $ tri)
-  -- # gain 0.8
-  # gain (range 0.3 0.99 $ cF 0.5 (gm "d6"))
+  # octer (slow 8 $ range 0 0.3 $ tri)
+  # gain 0.8
+  -- # gain (range 0.3 0.99 $ cF 0.5 (gm "d6"))
 
 -- === >>> END INTERMEZZO<<< ===
 
@@ -414,10 +417,10 @@ d3 $ sometimes ((# squiz 6)) $ fast 1.5 $ n "2 4 [2 [4 6]] 6" # s "gw_cut" # pan
   # vowel "a i o u"
   -- # waveloss "20..60"
   # krush "1..2"
-  -- # comb 0.6 # room 0.5
+  # comb (slow 8 $ range 0 0.6 $ sine) # room 0.2
   # nudge "1.0" -- # nudge "1.3 1.4 1.2"
-  -- # gain 0.6  -- MAX 0.6 START 0.4
-  # gain (range 0.1 0.7 $ cF 0.5 (gm "d3"))
+  # gain 0.65  -- MAX 0.6 START 0.4
+  -- # gain (range 0.1 0.7 $ cF 0.5 (gm "d3"))
 
 
 --- very slow rhyhtm with some noise (very LOW vol)
@@ -513,7 +516,7 @@ d6 $ sometimes (chop 82)
   -- # note "1 6 7 12"
   # tilt 0.1
   -- # bpf 600
-  # lpf 1200 -- more crackle
+  # lpf 900 -- more crackle
   # hpf 200
   # speed "<-0.2 -0.12 -0.15 -0.2>"
   # timescale 6
@@ -522,7 +525,7 @@ d6 $ sometimes (chop 82)
   -- # smear (slow 8 $ range 0 1 $ saw)
   -- add some texture
   # vowel "a u o"
-  # gain 0.99
+  # gain 0.8
   -- # gain (range 0.1 0.7 $ cF 0.5 (gm "d4"))
   -- # pan (1/24)
 
@@ -540,8 +543,8 @@ d2 $ sometimes (chop 82)
   # delay "x" # delaytime 0.1 # delayfb 0.3
   --- adds noisy grind
   # octer (slow 4 $ range 0 0.3 $ tri)
-  -- # gain 0.5
-  # gain (range 0.1 0.75 $ cF 0.5 (gm "d2"))
+  # gain 0.7
+  -- # gain (range 0.1 0.75 $ cF 0.5 (gm "d2"))
 
 
 -- slow and every at 4 reduce LOAD (especially with many running)
@@ -569,65 +572,59 @@ d1 $ degradeBy 0.0
 
 d5 $ jux rev
   -- chop, smash as well as degradeBy should be used in different combinations and with different params to alter perception
-  $ chop "2"
+  $ chop "<2>"
   -- $ smash 3 [2,3,4]
   $ degradeBy 0.0 -- start from 0.4 to 0
   -- fast and slow can be used here either with or without degrade to perform
-  $ slow 2
+  $ slow 8
   $ n (segment 12 $ irand 4)
   # s "[gw_hats, gw_snare, gw_kick]"
   # grain 0.1 0.5
   # speed "1 1.3 0.8 2"
   # timescale 2
   # fadeTime 0.2
-  # accelerate (slow 4 $ range 0 4 $ cosine)
+  -- # accelerate (slow 4 $ range 0 4 $ cosine)
   -- # legato 0.07
   -- # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
-  # pan (slow 4 $ smooth "0 1")
+  --  pan (slow 4 $ smooth "0 1")
   -- # pan (24/26)
   # note "<a c a b>"
   # vowel "o u a"
-  -- # bpf 900 # bpq 8
-  -- # shape 0.8
-  # gain 0.7
-  # hpf 100
+  # enhance 0.3
+  # triode 0.3
+  # krush 6
+  -- # bpf "<900 1000>" # bpq 8
+  # shape 0.8
+  # gain 0.6
+  -- # hpf 100
   -- # gain (range 0.3 0.99 $ cF 0.5 (gm "d5"))
-
-d6 $ s "gw_kick*4"
-  -- # pan 0.8077
-  # pan (24/26)
-  # gain 1
-
-  # enhance 0.4
-
-  # hpf 10
 
 
 -- RE-WRITE for more BASS!!! or use other d6 bass line?
 -- TEST TEST -> copied from further below to give some structrue (might act as a transition)
 -- some background clicks and drumming - stable to drive track! e.g. with d6
 d7 $ fast 2
-  -- $ degradeBy 0.2
+  $ degradeBy 0.0
   -- $ slice 6 "6 4 1 4"
-  -- $ sometimes (swingBy (1/2) 2)
+  $ sometimes (swingBy (1/2) 2)
   $ n "4 1 2 4"
   # s "gw_cut(7,8)"
   # speed "1.9 1.6 1.8"
-  -- # shape "0.8" -- !!! adjust GAIN down!
+  # shape "0.6" -- !!! adjust GAIN down!
   # hpf "150 300 200 500"
   -- # lpf 1500
   # legato 1
   -- # djf (slow 4 $ range 0.45 0.75 sine)
   -- # fshift "<-50 90>"
-  -- # waveloss "12"
-  -- # pan perlin
+  # waveloss "12 20 4 23"
+  # pan perlin
   -- # comb "<0.02 0.2 0.5>"
-  # vowel "a o [i|u]"
-  -- # squiz "5 3"
-  -- # smear "<0.5 4 0.8 3>"
+  -- # vowel "a o [i|e]"
+  # squiz "5 3 <2 4>"
+  # smear "<0.5 4 0.8 3>"
  -- MAX gain 1.2
-  -- # gain 1
-  # gain (range 0.5 1.2 $ cF 0.5 (gm "d7"))
+  # gain 0.8
+  -- # gain (range 0.5 1.2 $ cF 0.5 (gm "d7"))
   
 
 
@@ -640,17 +637,19 @@ d3 $ slow 1
   # tilt 0.1
   -- # Cut 1
   # speed "-1.4"  -- play with range here live 
-  # shape 0.5
-  -- # squiz " 4 3 2 5"
-  -- # coarse 4
-  # vowel "o a u"
+  # shape 0.9
+  # triode 0.4
+  # enhance 0.8
+  # squiz " 4 3 2 5"
+  # coarse 4
+  -- # vowel "o a u"
   # djf 0.25 -- slowly inccreas
   # bpf 400 # bpq "10"
   # delay 0.5
   # legato 0.3
   -- # pan perlin
-  -- # gain 0.6
-  # gain (range 0.1 0.99 $ cF 0.2 (gm "d3"))
+  # gain 0.6
+  -- # gain (range 0.1 0.99 $ cF 0.2 (gm "d3"))
 
 
 
@@ -663,15 +662,17 @@ d3 $ slow 1
 
   -- drone drone drone
 d12 $ n "8 10 8 10" # s "gw_cut"
-  # speed "-0.5 0.1 -0.4" -- PLAY
+  # speed "-0.5 0.3 -0.7" -- PLAY
   # vowel "a i? o u"
   # fadeInTime 0.1
   -- # djf 0.1
   # room (slow 1 $ range 0 0.5 sine)
   -- MAX 0.9
-  # gain 0.9
+  # gain 0.7
+
 
 d12 $ silence
+
 
 
 -- INTRO only!!!

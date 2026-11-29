@@ -180,6 +180,8 @@ d1 $ every 2 ((jux rev) .  (# pan (1.2*sine)) . (# room 0.3) )
   # gain 1
 
 
+d1 $ jux rev $ n "1 2" # s "gw_cut" # speed 
+
 
  -- D09 is secnnd base theme of the track --> some clicking but also dark, bassy tones (no real beat, but more backdrop)
 d9 $ fast 1.5 $ jux rev
@@ -239,7 +241,7 @@ d6
   # krush 4.9
   -- # lock 1 # delay 0.8 # delayt (1/10) # delayfb 0.7
   # pan perlin
-  # gain 0.6
+  # gain 0.4
 
 d6 $ silence
 
