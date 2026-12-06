@@ -33,6 +33,8 @@ gm _ = "0"
 
 let tilt = pF "tilt"
 
+Hi, I`m harte echtzeit... this is live coding/...
+
 
 --------------------- >>>>>>> INTRO <<<<<< -----------
 
@@ -52,7 +54,7 @@ d4 -- $ sometimes (ghost)
   -- add some uncanny motion here start with lpfbus and change to bpfbus later (get a bit lighter)
   -- # lpfbus 1 (segment 128 $ fast 1 $ smooth "200 2000")
   -- ! adds grind (nice in combination with "shape" to add pressure
-  # octersub 1
+  # octersub 2
   -- HERE I definetly want to use new compressor function!!! to change compression on the spot
   -- use pad 2 from intro maybe as a support!
   -- # gain 0.9
@@ -72,12 +74,12 @@ d7 $ slow 2 $ s "gw_bird_edit!2" # n "[0*2, 5*4]"
   # grain 0.1 0.75
   # tilt 0.1
  # note (scale "phrygian" "[1 3, 1 5 7 3]")
-  # octave 4
+  # octave "<4 5>"
 -- # smear 0.1
   # room 0.05
-  -- # pan perlin
+  # pan perlin
   -- # lpf 1200
-  -- # note "a4"
+  # note "a4 e3 g3 c4"
   # speed "0.5" -- PLAY
   # gain (range 0.3 0.99 $ cF 0.5 (gm "d7"))
 
@@ -95,28 +97,28 @@ d6 $ slow 4 $ n "2" # s "gw_stretch"
 
 
 -- very basic gw chirp as a bridge
-d2 $ slow 4 $ s "gw_cut:8*3"
+d2 $ slow 2 $ s "gw_cut:8*3"
   # grain 0.45 0.35
-  # note "a5 g5 c6 d5"
+  -- # note "a5 g5 c6 d5"
   # tilt 0.1
-  -- # room 0.1
+  # room 0.2
   -- # shape 0.2
   # speed "-0.8 -0.7 -0.6"
  -- # gain 0.7
   # gain (range 0.3 0.7 $ cF 0.5 (gm "d2"))
   -- adds crittyness
-  -- # enhance (rand * 0.2)
+  # enhance (rand * 0.4)
   -- adds some color
-  -- # triode 0.8
+  # triode 0.4
 
 
 -- a simple GW only chirp => Compression needed
 -- LOW F
-d1 $ slow 4 $ s "gw_cut:8!4"
+d1 $ slow 2 $ s "gw_cut:8!4"
   # grain 0.2 0.7
   # fadeTime 0.01
- # speed 0.8
-  # pan (segment 4 $ range "-1" 1 $ perlin)
+  # speed "-0.8 0.6 0.7 -0.6"
+  -- # pan (segment 4 $ range "-1" 1 $ perlin)
   -- # gain 1.1
   # gain (range 0.4 1.2 $ cF 0.5 (gm "d1"))
 
@@ -130,8 +132,8 @@ d1 $ slow 4 $ s "gw_cut:8!4"
 --- model for a planned CA controlled GW chirp concert
 -- maybe use more randomness or algorithms for slowly evolving stuff
 -- use CA to pick sample number? maybe as in 12 tone, every sample just once?
-  d2 $ every 4 ((# room 0.1) . (# size 0.2). (# dry 0.5))
-  -- $ almostNever (chop 4)
+  d2 $ every "<2 4 3>" ((# room 0.2) . (# size 0.2). (# dry 0.2))
+  $ almostNever (chop "<2 4 3>")
   $ slow 2 $ struct "1 0 0 1 0 1 1 0"
   $ n (segment 8 $ irand 9)
   # s "gw_cut"
@@ -142,11 +144,11 @@ d1 $ slow 4 $ s "gw_cut:8!4"
  # speed (1 + rand/6)
  -- # triode 0.8
  # lock  1 # delay "x"
- # delaytime (3/8)
- # delayfb 0.2
+ # delaytime (1/8)
+ # delayfb 0.4
  -- # delayfb (slow 3 $ range 0.5 0.7 $ tri)
   -- use to fade-out = destroy
-  -- # enhance 0.2
+  # enhance 0.2
   # gain (range 0.4 1.1 $ cF 0.5 (gm "d2"))
   
  
@@ -233,25 +235,25 @@ d6 $ sometimes (chop 82)
 -- use fast either to turn down in beginning or to destroy at the end
 -- might be a CENTRAL THEME of the piece which evolves in to an abstract rhythm later
 
-d1 -- $ jux rev
+d1 $ jux rev
   -- chop, smash as well as degradeBy should be used in different combinations and with different params to alter perception
-  -- $ chop "2"
+  $ chop "2"
   -- $ smash 3 [2,3,4]
-  $ degradeBy 0.2
+  $ degradeBy 0.1
   -- fast and slow can be used here either with or without degrade to perform
   $ slow 2
   $ n (segment 12 $ irand 4)
   -- # s "[gw_hats, gw_snare, gw_kick]"
-  # s "[gw_hats]"
+  # s "[gw_hats, gw_snare]"
   # grain 0.1 0.5
   # speed "1 1.3 0.8 2"
   # timescale 2
   # fadeTime 0.2
-  -- # accelerate (slow 4 $ range 0 4 $ cosine)
+  # accelerate (slow 4 $ range 0 4 $ cosine)
   -- # legato 0.07
-  -- # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
+  # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
   -- # note "<a c a b>"
-  -- # vowel "u a o" --PLAY
+  # vowel "u a [i|o] e" --PLAY
   # hpf (slow 4 $ range 500 1500 $ tri)
   -- # bpf 900 # bpq 8
   # gain (range 0.2 1.2 $ cF 0.5 (gm "d1"))
@@ -267,7 +269,7 @@ d5 $ slow 2
   # grain 0.25 0.4
   # tilt 0.03
   # speed "0.8"
-  # octave 6
+  # octave 5
   # binshift (slow 2 $ range 0.1 0.4 $ sine)
     -- # legato 1
   -- # lpf 1000v
@@ -308,13 +310,13 @@ d3 $ slow 2
   -- # Cut 1
   # speed "-1.3 -1 -0.8 -1.5"  -- play with range here live 
   # shape 0.5
-  -- # squiz 5
-  # coarse 4
+  # squiz 5
+  # coarse "4 5 6"
   -- # vowel "o a u"
   # djf 0.35 -- slowly inccreas
   -- # tsdelay " 20 30 40"
   # bpf 400 # bpq "10"
-  # delay 0.5
+  # delay 0.2
   -- # gain 0.7
     # gain (range 0.1 0.99 $ cF 0.5 (gm "d3"))
   
@@ -335,7 +337,7 @@ d5 $ chop 6
   # lock 1 # delay 0.4 # delaytime 0.25 # delayfb 0.4
   # tilt 0.1
   -- perform with octer and enhance here
-  # octer 0.3
+  # octer 0.3 
   # enhance 0.15
   # gain 0.99
   -- # gain (range 0.3 0.99 $ cF 0.5 (gm "d5"))
@@ -350,7 +352,7 @@ d5 $ chop 6
   # s "gw_cut"
   # grain 0.1 0.7
   # note "c6"
-  # octave 6
+  # octave "<6 4>"
  |+ pan "0 0.14 0.28 0.42 0.58 0.72 0.86 1"
  # speed (1 + rand/6)
  -- # triode 0.8
@@ -382,37 +384,37 @@ d8 $ slow 2 -- 1, 2 4 to control character of beat
   $ superimpose ((# s "gw_cut:3") . (# grain 0.38 0.15) . (#speed "<-0.9 -0.7>") . (# gain 0.7))
   $ note "4 7 4 [4 5] ~ 4 5 6"
   # s "gw_raw*8"
-  # octave 6 -- octave nice to control beat-like structure (6 -8)
+  # octave 7 -- octave nice to control beat-like structure (6 -8)
   # grain 0.4 0.2
   # tilt 0.1
  # att 0.05
-  # rel 0.2
+  # rel 0.3
   # gain (range 0 0.6 $ cF 0.5 (gm "d8"))
 
 
 d5 $ jux rev
   -- chop, smash as well as degradeBy should be used in different combinations and with different params to alter perception
-  $ chop "<2>"
+  $ chop "<2 3 4>"
   -- $ smash 3 [2,3,4]
   $ degradeBy 0.0 -- start from 0.4 to 0
   -- fast and slow can be used here either with or without degrade to perform
-  $ slow 6
+  $ slow 2
   $ n (segment 12 $ irand 4)
   # s "[gw_hats, gw_snare, gw_kick]"
   # grain 0.1 0.5
   # speed "1 1.3 0.8 2"
   # timescale 2
   # fadeTime 0.2
-  -- # accelerate (slow 4 $ range 0 4 $ cosine)
-  -- # legato 0.07
-  -- # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
+  # accelerate (slow 4 $ range 0 4 $ cosine)
+  # legato 0.07
+  # pan "<[0 1] [0.25 0.75] [0.45 0.55]>"
   --  pan (slow 4 $ smooth "0 1")
   -- # pan (24/26)
-  -- # note "<a c a b>"
+  # note "<a c a b>"
   # vowel "o u a"
-  -- # enhance 0.3
+  # enhance 0.3
   -- # triode 0.3
-  -- # krush 6
+  # krush 6
   -- # bpf "<900 1000>" # bpq 8
   -- # shape 0.8
   # gain (range 0.3 0.99 $ cF 0.5 (gm "d5"))
@@ -453,7 +455,7 @@ d4 -- $ sometimes (ghost)
   -- add some uncanny motion here start with lpfbus and change to bpfbus later (get a bit lighter)
   -- # lpfbus 1 (segment 128 $ fast 1 $ smooth "200 2000")
   -- ! adds grind (nice in combination with "shape" to add pressure
-  # octersub 3
+  # octersub 4
   -- HERE I definetly want to use new compressor function!!! to change compression on the spot
   -- use pad 2 from intro maybe as a support!
   # gain 0.8
